@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Shara ❤️</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    background: radial-gradient(circle,#1a001f,#000);
+    font-family: Arial, sans-serif;
+    color:white;
+    text-align:center;
+}
+
+/* Title */
+h1{
+    margin-top:20px;
+    font-size:40px;
+    color:#ff4dd2;
+    text-shadow:0 0 15px #ff4dd2;
+}
+
+/* Paragraph */
+p{
+    width:80%;
+    margin:auto;
+    font-size:20px;
+    line-height:1.6;
+    margin-top:20px;
+}
+
+/* Balloons */
+.balloon{
+    position:absolute;
+    width:40px;
+    height:60px;
+    border-radius:50%;
+    animation:float 8s infinite ease-in;
+    opacity:0.8;
+}
+
+.balloon:nth-child(1){left:10%; background:#ff4d6d;}
+.balloon:nth-child(2){left:30%; background:#ffd166;}
+.balloon:nth-child(3){left:50%; background:#06d6a0;}
+.balloon:nth-child(4){left:70%; background:#4cc9f0;}
+.balloon:nth-child(5){left:90%; background:#f72585;}
+
+@keyframes float{
+    0%{top:100%;}
+    100%{top:-20%;}
+}
+
+/* Fireworks */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    z-index:-2;
+}
+
+/* Heart rain */
+.heart{
+    position:absolute;
+    top:-10px;
+    color:pink;
+    font-size:20px;
+    animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+    0%{transform:translateY(0) rotate(0deg);}
+    100%{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* Music */
+iframe{
+    position:fixed;
+    bottom:0;
+    width:1px;
+    height:1px;
+    opacity:0.01;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<h1>🎉 Happy Birthday Shara ❤️ 🎉</h1>
+
+<!-- Balloons -->
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+<div class="balloon"></div>
+
+<p>
+My love Shara ❤️  
+You are my happiness, my peace, and my reason to smile every day.  
+On your special day, I just want to remind you how much you mean to me.  
+No matter what happens in life, I will always stand by your side.  
+You are my queen, my world, and my forever love ❤️  
+Happy Birthday 🎂✨
+</p>
+
+<!-- Heart Rain Script -->
+<script>
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 6000);
+}
+
+setInterval(createHeart, 200);
+</script>
+
+<!-- FIREWORKS -->
+<script>
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let particles = [];
+
+function Particle(x,y){
+    this.x = x;
+    this.y = y;
+    this.radius = Math.random()*3 + 1;
+    this.color = "hsl(" + Math.random()*360 + ",100%,60%)";
+    this.speedX = Math.random()*6-3;
+    this.speedY = Math.random()*6-3;
+    this.life = 100;
+}
+
+function createFirework(){
+    let x = Math.random()*canvas.width;
+    let y = Math.random()*canvas.height/2;
+
+    for(let i=0;i<50;i++){
+        particles.push(new Particle(x,y));
+    }
+}
+
+function animate(){
+    ctx.fillStyle = "rgba(0,0,0,0.2)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+
+    for(let i=0;i<particles.length;i++){
+        let p = particles[i];
+        p.x += p.speedX;
+        p.y += p.speedY;
+        p.life--;
+
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,p.radius,0,Math.PI*2);
+        ctx.fillStyle = p.color;
+        ctx.fill();
+
+        if(p.life <= 0){
+            particles.splice(i,1);
+            i--;
+        }
+    }
+}
+
+setInterval(createFirework, 800);
+setInterval(animate, 30);
+</script>
+
+<!-- MUSIC -->
+<iframe 
+src="https://www.youtube.com/embed/oafxkMv4xnc?autoplay=1&mute=1&loop=1">
+</iframe>
+
+</body>
+</html>
